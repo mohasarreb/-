@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.taskmanager.DashboardController">
+
+    <left>
+        <VBox styleClass="sidebar">
+            <ImageView fitWidth="120" preserveRatio="true">
+                <image>
+                    <Image url="@كلية.png"/>
+                </image>
+            </ImageView>
+
+            <Button text="Add Task" styleClass="side-btn" onAction="#addTask">
+                <graphic>
+                    <ImageView fitWidth="20" preserveRatio="true">
+                        <image><Image url="@اضافة.png"/></image>
+                    </ImageView>
+                </graphic>
+            </Button>
+            <Button text="Add Group" styleClass="side-btn" onAction="#addGroup">
+                <graphic>
+                    <ImageView fitWidth="20" preserveRatio="true">
+                        <image>
+                            <Image url="@قروب.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Delete Task" styleClass="side-btn" onAction="#deleteTask">
+                <graphic>
+                    <ImageView fitWidth="20" preserveRatio="true">
+                        <image><Image url="@حذف.png"/></image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Button text="Undo" styleClass="side-btn" onAction="#undoAction">
+                <graphic>
+                    <ImageView fitWidth="20" preserveRatio="true">
+                        <image><Image url="@ارجاع.png"/></image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10" styleClass="center-pane">
+            <ComboBox fx:id="parentBox" promptText="Select Task Group (optional)" />
+            <TextField fx:id="txtTaskName" promptText="Enter task name..." />
+            <TreeView fx:id="treeView" />
+        </VBox>
+    </center>
+
+</BorderPane>

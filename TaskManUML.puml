@@ -1,0 +1,105 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' =========================
+' Composite Pattern
+' =========================
+
+abstract class TaskComponent {
+    - name : String
+    + getName() : String
+    + display(indent : String) : void
+    + toString() : String
+}
+
+class Task {
+    + Task(name : String)
+    + display(indent : String) : void
+}
+
+class TaskGroup {
+    - children : List<TaskComponent>
+    + TaskGroup(name : String)
+    + add(c : TaskComponent) : void
+    + remove(c : TaskComponent) : void
+    + getChildren() : List<TaskComponent>
+    + display(indent : String) : void
+}
+
+TaskComponent <|-- Task
+TaskComponent <|-- TaskGroup
+TaskGroup o-- TaskComponent : contains
+
+' =========================
+' Singleton Pattern
+' =========================
+
+class TaskRepository {
+    - instance : TaskRepository
+    - roots : List<TaskComponent>
+    + getInstance() : TaskRepository
+    + addRoot(c : TaskComponent) : void
+    + removeRoot(c : TaskComponent) : void
+    + getRoots() : List<TaskComponent>
+}
+
+TaskRepository o-- TaskComponent : manages
+
+' =========================
+' Command Pattern
+' =========================
+
+interface Command {
+    + execute() : void
+    + undo() : void
+}
+
+class AddTaskCommand {
+    - repo : TaskRepository
+    - parent : TaskComponent
+    - task : TaskComponent
+    + execute() : void
+    + undo() : void
+}
+
+class DeleteTaskCommand {
+    - repo : TaskRepository
+    - parent : TaskComponent
+    - task : TaskComponent
+    + execute() : void
+    + undo() : void
+}
+
+Command <|-- AddTaskCommand
+Command <|-- DeleteTaskCommand
+
+class CommandInvoker {
+    - history : Stack<Command>
+    + execute(cmd : Command) : void
+    + undo() : void
+}
+
+CommandInvoker --> Command
+
+' =========================
+' JavaFX Layer
+' =========================
+
+class MainApp {
+    + start(stage : Stage) : void
+}
+
+class DashboardController {
+    - repo : TaskRepository
+    - invoker : CommandInvoker
+    + addTask() : void
+    + addGroup() : void
+    + deleteTask() : void
+    + undoAction() : void
+    + refreshTree() : void
+}
+
+DashboardController --> TaskRepository
+DashboardController --> CommandInvoker
+
+@enduml
